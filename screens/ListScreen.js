@@ -1,5 +1,5 @@
 import { StatusBar } from "expo-status-bar";
-import { Text, View, TouchableOpacity } from "react-native";
+import { Text, View, TouchableOpacity, Image } from "react-native";
 import { globalStyles } from "../styles/global";
 
 export default function ListScreen() {
@@ -7,22 +7,35 @@ export default function ListScreen() {
     <View style={globalStyles.container}>
       <Text style={globalStyles.title}>Liste med kort</Text>
 
-      {/* Card 1 */}
-      <View style={globalStyles.card}>
-        <Text style={globalStyles.text}>
-          Dette er et <Text style={globalStyles.highlight}>card</Text> i listen.
-        </Text>
+      {/* Eksempel på et listeelement */}
+      <View style={globalStyles.itemContainer}>
+        {/* Billede */}
+        <View style={globalStyles.pictureContainer}>
+          <Image
+            source={{ uri: "https://placekitten.com/100/100" }}
+            style={{ width: 60, height: 60, borderRadius: 30 }}
+          />
+        </View>
+
+        {/* Info */}
+        <View style={globalStyles.infoContainer}>
+          <Text style={globalStyles.itemText}>Tariq Noorzad</Text>
+          <Text style={globalStyles.text}>Studerende på CBS 📚</Text>
+        </View>
       </View>
 
-      {/* Card 2 */}
-      <View style={globalStyles.card}>
-        <Text style={globalStyles.text}>Her kunne stå endnu et element 📋</Text>
-      </View>
+      {/* Knapper */}
+      <View style={globalStyles.contactContainer}>
+        <TouchableOpacity style={globalStyles.button}>
+          <Text style={globalStyles.buttonText}>Send besked</Text>
+        </TouchableOpacity>
 
-      {/* Knap */}
-      <TouchableOpacity style={globalStyles.button}>
-        <Text style={globalStyles.buttonText}>Tryk mig</Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={[globalStyles.button, { backgroundColor: "green" }]}
+        >
+          <Text style={globalStyles.buttonText}>Tilføj ven</Text>
+        </TouchableOpacity>
+      </View>
 
       <StatusBar style="auto" />
     </View>

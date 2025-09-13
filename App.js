@@ -4,7 +4,6 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import ListScreen from "./screens/ListScreen";
-import ProfileScreen from "./screens/ProfileScreen";
 import ProfileStack from "./screens/ProfileStack";
 
 const Tab = createBottomTabNavigator();
@@ -14,19 +13,52 @@ export default function App() {
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
-          tabBarIcon: ({ color, size }) => {
+          // ---- Header styling ----
+          headerStyle: {
+            backgroundColor: "#f8f9fa", // lys grå baggrund
+            borderBottomLeftRadius: 20,
+            borderBottomRightRadius: 20,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.2,
+            shadowRadius: 4,
+            elevation: 4, // Android shadow
+          },
+          headerTitleStyle: {
+            fontWeight: "600", // semibold
+            fontSize: 22,
+            color: "tomato",
+          },
+          headerTitleAlign: "center",
+
+          // ---- Tab bar styling ----
+          tabBarStyle: {
+            backgroundColor: "tomato",
+            borderTopLeftRadius: 20,
+            borderTopRightRadius: 20,
+            height: 70,
+            paddingBottom: 10,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: -2 },
+            shadowOpacity: 0.1,
+            shadowRadius: 4,
+            elevation: 5,
+          },
+          tabBarActiveTintColor: "#fff", // aktiv = hvid
+          tabBarInactiveTintColor: "#ffd6cc", // inaktiv = lys tomatrød
+
+          // ---- Tab ikoner ----
+          tabBarIcon: ({ focused, color, size }) => {
             let iconName;
 
             if (route.name === "List") {
-              iconName = "list";
+              iconName = focused ? "list" : "list-outline";
             } else if (route.name === "Profile") {
-              iconName = "person";
+              iconName = focused ? "person" : "person-outline";
             }
 
             return <Ionicons name={iconName} size={size} color={color} />;
           },
-          tabBarActiveTintColor: "tomato",
-          tabBarInactiveTintColor: "gray",
         })}
       >
         <Tab.Screen name="List" component={ListScreen} />
